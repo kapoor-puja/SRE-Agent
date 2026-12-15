@@ -1,23 +1,23 @@
-# SRE-Agent
-Business Requirements Document for an SRE Agent: identify about EC2 downtime and SLA by asking questions, stored in runbooks using Amazon Bedrock Knowledge Base. This is a read-only design, deployable in the owner's AWS account. Requirements stage, not a working product.
-# AWS SRE Agent: Business Requirements Document
+# AWS SRE Agent: Reference Architecture Whitepaper
 
-An AI assistant that lets operations teams ask questions about
-their EC2 workloads, such as "when was this machine down?" or "what was its
-effective SLA over the last 30 days?"
+A design for a read-only AI assistant that lets operations teams ask plain-English
+questions about their AWS workloads, such as "when was this machine down?" or
+"what was its availability over the last 30 days?"
 
-Status: requirements stage. This is a design document, not a working product.
+Status: design document, version 0.1. It describes an idea and its reasoning.
+It has not been built or tested, and no results are claimed.
 
 ## Design principles
-- Answers based on team's own runbooks in storage via an Amazon Bedrock Knowledge Base
+- Answers grounded in the team's own runbooks via an Amazon Bedrock Knowledge Base
 - Strictly read-only: it investigates and explains, humans decide and act
 - Designed to run inside the owner's own AWS account
-- Availability figures are computed from logs and metrics, not estimated by the LLM
+- Downtime and availability figures are computed by code from CloudWatch evidence, not estimated by the model
 
 ## Documents
-- [BRD (PDF)](AWS-SRE-Agent-BRD.pdf)
+- [Whitepaper (PDF)](AWS-SRE-Agent-Whitepaper.pdf)
 
 ## Feedback
 Open an Issue on this repository, or message me on LinkedIn.
 
-Authors: Puja Kapoor(kapoor.puja@gmail.com)
+Author: Puja Kapoor
+Developed with mentoring support from the AWS She Builds Mentorship Program.
